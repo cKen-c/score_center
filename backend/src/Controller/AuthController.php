@@ -16,10 +16,8 @@ class AuthController extends AbstractController
     #[Route('/api/login', name: 'api_login', methods: ['POST'])]
     public function login(): JsonResponse
     {
-        // This method is handled by json_login in security.yaml
-        // It will never actually be called
-        $user = $this->getUser();
-        return $this->json(['user' => $user ? $user->toArray() : null]);
+        // Géré par le bundle JWT (security.yaml). Code mort volontairement vide.
+        return $this->json(null);
     }
 
     #[Route('/api/register', name: 'api_register', methods: ['POST'])]

@@ -42,6 +42,16 @@ class FootballSyncService
             if (!isset($data['matches'])) continue;
 
             foreach ($data['matches'] as $matchData) {
+                // Vérification de la date : ignorer si la date est absente ou invalide
+                if (empty($matchData['utcDate'])) {
+                    continue;
+                }
+                try {
+                    $matchDate = new \DateTime($matchData['utcDate']);
+                } catch (\Exception $e) {
+                    continue;
+                }
+
                 $match = $this->matchRepo->findByExternalId($matchData['id']);
 
                 if (!$match) {
@@ -60,7 +70,7 @@ class FootballSyncService
                 $match->setHalfTimeAway($matchData['score']['halfTime']['away'] ?? null);
                 $match->setStatus($matchData['status']);
                 $match->setMatchday($matchData['matchday'] ?? null);
-                $match->setUtcDate(new \DateTime($matchData['utcDate']));
+                $match->setUtcDate($matchDate);
                 $match->setUpdatedAt(new \DateTimeImmutable());
 
                 $this->em->persist($match);

@@ -1,21 +1,34 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { LEAGUES } from '../utils/leagues';
+import { useEffect, useState } from 'react';
 import LeaguePreview from '../components/previews/LeaguePreview';
 import s from './Home.module.css';
 
-const SECTIONS = LEAGUES.map(l => ({
-  key: l.code,
-  title: l.name,
-  subtitle: l.country,
-  link: `/football/${l.code}`,
-  linkLabel: 'Voir plus',
-  code: l.code,
-}));
 
 export default function Home() {
   const { user } = useAuth();
+  const [leagues, setLeagues] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function fetchLeagues() {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch('/api/leagues');
+        if (!res.ok) throw new Error('Erreur API');
+        const data = await res.json();
+        setLeagues(data);
+      } catch (e) {
+        setError('Impossible de charger les ligues');
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchLeagues();
+  }, []);
 
   return (
     <div className={s.home}>
@@ -45,18 +58,20 @@ export default function Home() {
       {/* Sport previews — logged-in users */}
       {user && (
         <section className={s['home-previews']}>
-          {SECTIONS.map((section) => (
-            <div key={section.key} className={s['home-sport-section']}>
+          {loading && <div>Chargement des ligues...</div>}
+          {error && <div style={{ color: 'red' }}>{error}</div>}
+          {!loading && !error && leagues.map((l) => (
+            <div key={l.code} className={s['home-sport-section']}>
               <div className={s['hss-header']}>
                 <div>
-                  <h2 className={s['hss-title']}>{section.title}</h2>
-                  <p className={s['hss-subtitle']}>{section.subtitle}</p>
+                  <h2 className={s['hss-title']}>{l.name}</h2>
+                  <p className={s['hss-subtitle']}>{l.country}</p>
                 </div>
-                <Link to={section.link} className={s['hss-link']}>
-                  {section.linkLabel} <ArrowRight size={14} strokeWidth={2} />
+                <Link to={`/football/${l.code}`} className={s['hss-link']}>
+                  Voir plus <ArrowRight size={14} strokeWidth={2} />
                 </Link>
               </div>
-              <LeaguePreview code={section.code} />
+              <LeaguePreview code={l.code} />
             </div>
           ))}
         </section>
