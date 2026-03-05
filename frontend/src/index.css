@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Surfaces */
+  --bg-primary: #08080c;
+  --bg-secondary: #0e0e14;
+  --bg-card: #13131b;
+  --bg-elevated: #191922;
+  --bg-hover: #1e1e2a;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-default: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(255, 255, 255, 0.10);
+
+  /* Text */
+  --text-primary: #e8e8f0;
+  --text-secondary: #7a7a92;
+  --text-tertiary: #464660;
+
+  /* Accents */
+  --accent: #c9a96e;
+  --accent-hover: #dabe86;
+  --accent-soft: rgba(201, 169, 110, 0.10);
+
+  /* Status */
+  --live: #d94a4a;
+  --live-soft: rgba(217, 74, 74, 0.10);
+  --success: #3dae72;
+  --success-soft: rgba(61, 174, 114, 0.10);
+  --danger: #d94a4a;
+  --danger-soft: rgba(217, 74, 74, 0.10);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Ease */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 72px;
+}
+
+a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 200ms var(--ease);
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); }
+
+/* ── Star favorite button (global) ── */
+.star-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--text-tertiary);
+  padding: 0;
+  line-height: 1;
+  transition: color 200ms, transform 200ms;
+}
+.star-btn:hover { transform: scale(1.2); }
+.star-btn.favorited { color: var(--accent); }
+
+/* ── Back button (global) ── */
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0;
+  margin-bottom: 0.75rem;
+  transition: color 200ms var(--ease);
+  letter-spacing: 0.01em;
+}
+.back-btn:hover {
+  color: var(--accent);
+}
+

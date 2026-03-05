@@ -1,0 +1,144 @@
+.favorites-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+.favorites-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.favorites-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-secondary);
+}
+
+.favorites-hint {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  margin-top: 0.5rem;
+}
+
+/* ── Grid de favoris ── */
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.favorite-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.2rem 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 200ms var(--ease);
+  aspect-ratio: 1;
+}
+
+.favorite-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.favorite-card.active {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+.favorite-crest {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.favorite-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.favorite-remove {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 200ms;
+  padding: 2px;
+  line-height: 1;
+}
+
+.favorite-remove:hover {
+  opacity: 1;
+}
+
+/* ── Matchs d'une équipe ── */
+.favorites-matches {
+  margin-top: 1rem;
+}
+
+.favorites-matches-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Match list (LeaguePreview style) ── */
+.fav-match-list {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.fav-match-list .lp-row {
+  gap: 5rem;
+  padding: 0.95rem 1.5rem;
+}
+
+.fav-match-list .lp-center {
+  min-width: 90px;
+}
+
+.no-matches {
+  color: var(--text-tertiary);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+@media (max-width: 600px) {
+  .favorites-page {
+    padding: 1.5rem 1rem;
+  }
+
+  .favorite-card {
+    padding: 0.8rem 0.5rem;
+  }
+
+  .favorite-crest {
+    width: 32px;
+    height: 32px;
+  }
+}

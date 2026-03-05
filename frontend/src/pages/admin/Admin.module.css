@@ -1,0 +1,188 @@
+.admin-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+.admin-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 1.75rem;
+  letter-spacing: -0.03em;
+}
+
+/* Tabs */
+.admin-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+
+.admin-tab {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.8rem 1.25rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 200ms var(--ease);
+  letter-spacing: 0.02em;
+}
+
+.admin-tab:hover { color: var(--text-secondary); }
+.admin-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 200ms var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
+}
+
+.stat-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-elevated);
+}
+
+.stat-icon { font-size: 1.3rem; opacity: 0.7; }
+.stat-value { font-size: 1.8rem; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.stat-label { font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+
+/* Sync */
+.sync-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+
+.sync-section h3 { color: var(--text-primary); font-size: 0.92rem; margin: 0 0 0.3rem; font-weight: 600; letter-spacing: -0.01em; }
+.sync-section p { color: var(--text-tertiary); font-size: 0.82rem; margin: 0 0 1.25rem; }
+
+.btn-sync {
+  background: var(--accent);
+  color: #0a0a0c;
+  border: none;
+  padding: 0.55rem 1.5rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 200ms var(--ease);
+}
+
+.btn-sync:hover { background: var(--accent-hover); box-shadow: 0 2px 12px rgba(201, 169, 110, 0.18); }
+.btn-sync:disabled { background: var(--bg-elevated); color: var(--text-tertiary); cursor: not-allowed; box-shadow: none; }
+
+.sync-result {
+  margin-top: 0.75rem;
+  color: var(--success);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* Table */
+.admin-table-container {
+  overflow-x: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th {
+  color: var(--text-tertiary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.85rem 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-table td {
+  padding: 0.75rem 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-table tr:hover td { background: var(--bg-elevated); }
+.admin-table tr:last-child td { border-bottom: none; }
+
+.truncate {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-pill {
+  font-size: 0.65rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-pill.finished { background: var(--success-soft); color: var(--success); }
+.status-pill.scheduled, .status-pill.timed { background: var(--accent-soft); color: var(--accent); }
+.status-pill.live, .status-pill.in_play { background: var(--live-soft); color: var(--live); }
+
+.btn-delete-sm {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid rgba(217, 74, 74, 0.15);
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms var(--ease);
+}
+
+.btn-delete-sm:hover { background: var(--danger-soft); border-color: rgba(217, 74, 74, 0.3); }
+
+.empty-admin {
+  text-align: center;
+  color: var(--text-tertiary);
+  padding: 2.5rem;
+  font-size: 0.85rem;
+}

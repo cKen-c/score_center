@@ -1,0 +1,183 @@
+/* ── League Preview — compact match rows ── */
+
+.lp-list {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.lp-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 5rem;
+  padding: 0.85rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background 200ms var(--ease);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lp-row:last-child {
+  border-bottom: none;
+}
+
+.lp-row:hover {
+  background: var(--bg-elevated);
+}
+
+.lp-row.lp-live {
+  background: rgba(217, 74, 74, 0.04);
+}
+
+.lp-row.lp-live:hover {
+  background: rgba(217, 74, 74, 0.07);
+}
+
+/* Teams */
+.lp-team {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.lp-home {
+  justify-content: flex-end;
+}
+
+.lp-away {
+  justify-content: flex-start;
+}
+
+.lp-crest {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.lp-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+/* Center — score / time + status */
+.lp-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 64px;
+}
+
+.lp-score {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+.lp-score.live {
+  color: var(--live);
+}
+
+.lp-time {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-status {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.lp-status.live {
+  color: var(--live);
+}
+
+.lp-status.fin {
+  color: var(--success);
+}
+
+.lp-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--live);
+  border-radius: 50%;
+  animation: lp-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes lp-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+/* Fallback label */
+.lp-fallback-label {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Empty state */
+.lp-empty {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.lp-empty p {
+  margin: 0 0 0.6rem;
+}
+
+.lp-browse {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.lp-browse:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .lp-row {
+    padding: 0.75rem 1rem;
+  }
+
+  .lp-name {
+    font-size: 0.78rem;
+  }
+
+  .lp-crest {
+    width: 18px;
+    height: 18px;
+  }
+}

@@ -1,0 +1,209 @@
+.footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  padding: 3rem 0;
+  margin-top: auto;
+  position: relative;
+}
+
+.footer-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-brand span {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  letter-spacing: -0.02em;
+}
+
+.footer-brand p {
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+  margin: 0.3rem 0 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer-contact-btn {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  padding: 0;
+  transition: color 200ms var(--ease);
+}
+
+.footer-contact-btn:hover {
+  color: var(--accent);
+}
+
+.footer-contact-btn.active {
+  color: var(--accent);
+}
+
+.footer-copy {
+  color: var(--text-tertiary);
+  font-size: 0.72rem;
+  opacity: 0.6;
+}
+
+/* ── Footer contact panel (slides down) ── */
+.footer-contact-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 400ms var(--ease), opacity 300ms var(--ease);
+  opacity: 0;
+}
+
+.footer-contact-panel.open {
+  max-height: 600px;
+  opacity: 1;
+}
+
+.footer-contact-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: 1.75rem 2rem 2rem;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 768px) {
+  .footer-contact-inner {
+    margin: 0 1rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+}
+
+/* ── Contact panel shared styles (previously in Navbar.css) ── */
+.contact-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.contact-panel-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.contact-panel-close {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: color 200ms var(--ease);
+}
+
+.contact-panel-close:hover {
+  color: var(--text-primary);
+}
+
+.contact-panel-desc {
+  color: var(--text-tertiary);
+  font-size: 0.82rem;
+  margin: 0 0 1.25rem;
+}
+
+.cp-success {
+  background: var(--success-soft);
+  border: 1px solid rgba(61, 174, 114, 0.12);
+  color: var(--success);
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.cp-error {
+  background: var(--danger-soft);
+  border: 1px solid rgba(217, 74, 74, 0.12);
+  color: var(--danger);
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.contact-panel-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.contact-panel-form input,
+.contact-panel-form textarea {
+  width: 100%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-family: inherit;
+  transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+  box-sizing: border-box;
+}
+
+.contact-panel-form input:focus,
+.contact-panel-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.contact-panel-form input::placeholder,
+.contact-panel-form textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.contact-panel-form button {
+  background: var(--accent);
+  color: #0a0a0c;
+  border: none;
+  padding: 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms var(--ease);
+  font-family: inherit;
+}
+
+.contact-panel-form button:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 16px rgba(201, 169, 110, 0.2);
+}
+
+.contact-panel-form button:disabled {
+  background: var(--bg-elevated);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+  box-shadow: none;
+}
